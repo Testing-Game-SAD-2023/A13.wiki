@@ -1,5 +1,11 @@
 ...
 
+##### Sommario
+
+- [Gamification](#gamification)
+- [Struttura](#struttura)
+  - [Class Diagram](#class-diagram)
+
 # Gamification
 
 # Struttura
