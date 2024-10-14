@@ -13,7 +13,6 @@
     - [[Package Interface]]
     - [[Package Component]]
     - [[Achievement Service]]
-  - [[T6]]
   - [[T7]]
   - [[T8]]
   - [[T9]]
