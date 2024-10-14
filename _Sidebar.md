@@ -1,7 +1,8 @@
 # Navigation
 
 - [[Home]]
-- [[Achievement]]
+- [[Vision and Software Requirements]]
+- [[Software Architecture]]
 - [[Moduli]]
   - [[Commons]]
   - [[T1]]
@@ -13,3 +14,5 @@
   - [[T7]]
   - [[T8]]
   - [[T9]]
+- [[Specific Features]]
+  - [[Achievement]]
