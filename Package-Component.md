@@ -49,7 +49,7 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
 
 Di seguito spieghiamo come costruire una pagina usando componenti e page builder.
 
-Tutti i pezzi di codice che vedremo in questa sezione sono contenuti all'interno del GUIController, l'unica classe che deve occuparsi del routing dell'utente e di costruire le pagine web per esso, non utilizzare altre zone del codice, sennò si rende molto più complicato l'utilizzo del sistema.
+Tutti i pezzi di codice che vedremo in questa sezione sono contenuti all'interno del **GUIController**, l'unica classe che deve occuparsi del routing dell'utente e di costruire le pagine web per esso, non utilizzare altre zone del codice, sennò si rende molto più complicato l'utilizzo del sistema.
 
 In questo caso stiamo definendo la pagina web **_Main_**, quindi la prima che l'utente visualizza al suo ingresso sulla piattaforma, in questo caso la pagina non presenta elementi dinamici, poiché è pensata come solo una pagina di presentazione e di routing alla varie sezioni del sito.
 Possiamo notare infatti che non presenta componenti dichiarati dall'utente, ma solamente l'utilizzo del metodo _SetAuth()_ per aggiungere velocemente un componente di autenticazione. 
