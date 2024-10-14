@@ -91,7 +91,7 @@ Questo permette una gestione unificata degli errori, come quelli relativi all'au
 per come è stato realizzato il package, questo comportamento può esser ampliato e personalizzato in base all'esigenze della pagina o future del sistema, poiché permette di analizzare e valutare tutte le possibili combinazioni di errori, quest'ultimi definiti dall'utente stesso.
 
 La classe **GenericLogicComponent** introduce due metodi astratti a supporto dei codici d'errore:
-* il metodo **setErrorCode** per settare uno o più codici d'errore, 
+* il metodo **setErrorCode** per settare uno o più codici d'errore che il componente espone, 
 * il metodo **getErrorCode** per esporre il codice d'errore in base alla situazione;
 
 In questo modo è stato implementato un semplice meccanismo di notifica che, durante l'esecuzione di una logica, avverte che è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. 
