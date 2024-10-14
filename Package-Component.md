@@ -86,8 +86,10 @@ public String editorPage(Model model, @CookieValue(name = "jwt", required = fals
 
 # Gestione degli errori page component logic
 Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. 
+
 Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati, quindi 
 per come è stato realizzato il package, questo comportamento può esser ampliato e personalizzato in base all'esigenze della pagina o future del sistema, poiché permette di analizzare e valutare tutte le possibili combinazioni di errori, quest'ultimi definiti dall'utente stesso.
+
 La gestione degli errori nel sistema è implementata attraverso la funzione **setStandardErrorPage()**,la quale stabilisce il comportamento predefinito in caso di errori. Di seguito un esempio:
 
 ```
@@ -98,6 +100,7 @@ private void setStandardErrorPage() {
 }
 ```
 In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento, poiché per ora il sistema prevede solo un semplice meccanismo di redirect, ma in un ottica di estendibilià questo metodo è il punto in cui si può personalizzare e migliorare la gestione degli errori. 
+
 Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
 Un esempio concreto di questa logica è fornito dalla classe **AuthComponent**, che gestisce il processo di autenticazione degli utenti.
 
@@ -112,9 +115,11 @@ public class AuthComponent extends ServiceLogicComponent {
 }
 `````
 In questo caso, il metodo **setErrorCode** viene utilizzato per impostare il codice di errore relativo all'autenticazione.
+
 Questo codice può essere successivamente recuperato tramite il metodo **getErrorCode** che eredita dalla classe **GenericLogicComponent**.
+
 Questo metodo notifica che, durante l'esecuzione di una logica, è stato generato un evento, permettendo di segnalare 
-il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione.Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
+il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. Inoltre, il codice di errore deve essere una stringa predefinita all'interno della classe.
 
 ``````
 // Il seguente pezzo di codice si trova nel package Components/GenericLogicComponent.java  
