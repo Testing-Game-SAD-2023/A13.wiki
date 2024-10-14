@@ -90,17 +90,11 @@ Per la gestione degli errori, è implementato un sistema centralizzato basato su
 Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati, quindi 
 per come è stato realizzato il package, questo comportamento può esser ampliato e personalizzato in base all'esigenze della pagina o future del sistema, poiché permette di analizzare e valutare tutte le possibili combinazioni di errori, quest'ultimi definiti dall'utente stesso.
 
-La gestione degli errori nel sistema è implementata attraverso la funzione **setStandardErrorPage()**,la quale stabilisce il comportamento predefinito in caso di errori. 
+La classe **GenericLogicComponent** introduce due metodi astratti a supporto dei codici d'errore:
+* il metodo **setErrorCode** per settare uno o più codici d'errore, 
+* il metodo **getErrorCode** per esporre il codice d'errore in base alla situazione;
 
-```
-//Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
-private void setStandardErrorPage() {
-    errorPageMap.put("Auth_error", "redirect:/login");
-    errorPageMap.put("default", "redirect:/error");
-}
-```
-Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
-In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento, poiché per ora il sistema prevede solo un semplice meccanismo di redirect, ma in un ottica di estendibilià questo metodo è uno dei punti in cui si può personalizzare ed espandere la gestione degli errori. 
+In questo modo è stato implementato un semplice meccanismo di notifica che, durante l'esecuzione di una logica, avverte che è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. 
 
 Un esempio concreto di questa logica è fornito dalla classe **AuthComponent**, che gestisce il processo di autenticazione degli utenti.
 
@@ -114,11 +108,6 @@ public class AuthComponent extends ServiceLogicComponent {
     }
 }
 `````
-La classe **GenericLogicComponent** introduce due metodi astratti a supporto dei codici d'errore:
-* il metodo **setErrorCode** per settare uno o più codici d'errore, 
-* il metodo **getErrorCode** per esporre il codice d'errore in base alla situazione;
-
-In questo modo è stato implementato un semplice meccanismo di notifica che, durante l'esecuzione di una logica, avverte che è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. 
 
 Quando il PageBuilder gestisce le richieste di pagina, viene invocato il metodo **executeComponentsLogic**, che esegue la logica di tutti i componenti registrati e se uno di questi fallisce nell'esecuzione della propria logica, viene aggiunto il proprio codice d'errore a una lista.
 
@@ -138,7 +127,19 @@ Quando il PageBuilder gestisce le richieste di pagina, viene invocato il metodo 
     }
 ``````
 Dopo aver eseguito la logica dei componenti, tramite il metodo _ExecuteError()_ possiamo determinare qual'è la pagina da visualizzare all'utente in risposta agli errori che si sono presentati. 
-Ad oggi se viene restituito un codice di errore, il sistema consulta la mappa degli errori per ottenere l'indirizzamento corretto, quella vista con il metodo _setStandardErrorPage()_ all'inizio. Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
+
+La gestione standard degli errori nel sistema è implementata attraverso la funzione **setStandardErrorPage()**, la quale stabilisce il comportamento predefinito in caso di errori. 
+
+```
+//Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
+private void setStandardErrorPage() {
+    errorPageMap.put("Auth_error", "redirect:/login");
+    errorPageMap.put("default", "redirect:/error");
+}
+```
+Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
+In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento, poiché per ora il sistema prevede solo un semplice meccanismo di redirect, ma in un ottica di estendibilià questo metodo è uno dei punti in cui si può personalizzare ed espandere la gestione degli errori. 
+Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
 ```
 // Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
     // Metodo principale flusso per una richiesta di pagina
