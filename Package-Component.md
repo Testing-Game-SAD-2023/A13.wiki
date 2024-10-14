@@ -45,7 +45,46 @@ L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabil
       autorizzazioni necessarie. In caso di autenticazione fallita, il componente restituisce un codice di errore specifico (come Auth_error), 
       che può essere utilizzato per reindirizzare l'utente a una pagina di login.
 
-# Caso di Studio: Gestione degli errori page component logic
+# Creazione di una pagina
+
+Di seguito spieghiamo come costruire una pagina usando componenti e page builder.
+
+Tutti i pezzi di codice che vedremo in questa sezione sono contenuti all'interno del GUIController, l'unica classe che deve occuparsi del routing dell'utente e di costruire le pagine web per esso, non utilizzare altre zone del codice, sennò si rende molto più complicato l'utilizzo del sistema.
+
+In questo caso stiamo definendo la pagina web **_Main_**, quindi la prima che l'utente visualizza al suo ingresso sulla piattaforma, in questo caso la pagina non presenta elementi dinamici, poiché è pensata come solo una pagina di presentazione e di routing alla varie sezioni del sito.
+Possiamo notare infatti che non presenta componenti dichiarati dall'utente, ma solamente l'utilizzo del metodo _SetAuth()_ per aggiungere velocemente un componente di autenticazione. 
+
+```
+    @GetMapping("/main")
+    public String GUIController(Model model, @CookieValue(name = "jwt", required = false) String jwt) {
+        PageBuilder main = new PageBuilder(serviceManager, "main", model);
+        main.SetAuth(jwt); //con questo metodo abilito l'autenticazione dell'utente
+        return main.handlePageRequest();
+    }
+```
+
+In quest'altro esempio andiamo a costruire la pagina **_Editor_**, quella che l'utente visualizza ogni volta che entra in un gioco, è stata implementata in modo da essere generica. 
+la dicitura @RequestParam("ClassUT") indica che estrae un parametro dalla query string della richiesta chiamato ClassUT, questo parametro rappresenta il nome della classe sotto test (Class Under Test, o "ClasseUT") e viene utilizzato dal **ServiceObjectComponent**.
+
+Infatti quest'ultimo crea un componente di servizio per ottenere l'oggetto associato alla classe sotto test, in particolare i parametri significano:
+- "classeUT": Identificatore della vista, è la key presente nel template thymeleaf in cui andremo ad inserire i dati.
+- "T1": Indica il servizio specifico chiamato T1.
+- "getClassUnderTest": Il nome del metodo remoto che verrà chiamato.
+- ClassUT: Il parametro di cui ha bisogno il metodo, rappresenta la classe da testare e lo ricaviamo dal RequestParam.
+
+```
+@GetMapping("/editor")
+public String editorPage(Model model, @CookieValue(name = "jwt", required = false) String jwt, @RequestParam("ClassUT") String ClassUT) {
+        PageBuilder editor = new PageBuilder(serviceManager, "editor", model);
+        ServiceObjectComponent ClasseUT = new ServiceObjectComponent(serviceManager, "classeUT",
+                "T1", "getClassUnderTest", ClassUT);
+        editor.setObjectComponents(ClasseUT);
+        editor.SetAuth(jwt); //in questo modo attivo l'autenticazione
+        return editor.handlePageRequest();
+    }
+```
+
+# Gestione degli errori page component logic
 Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. 
 Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati, quindi 
 per come è stato realizzato il package, questo comportamento può esser ampliato e personalizzato in base all'esigenze della pagina o future del sistema, poiché permette di analizzare e valutare tutte le possibili combinazioni di errori, quest'ultimi definiti dall'utente stesso.
