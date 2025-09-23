@@ -27,7 +27,7 @@ having to manage the complexities of service calls.
 * **Integration with UI Components**: Seamlessly integrates with user interface components, ensuring efficient data handling and a smooth user experience.
 
 ## Class Diagram: Interfaces
-<img width="1888" height="608" alt="interface_package" src="https://github.com/user-attachments/assets/96e5f2e2-82f4-4612-ac61-96b1bb86f56b" />
+![interface_package](https://github.com/user-attachments/assets/96e5f2e2-82f4-4612-ac61-96b1bb86f56b)
 
 1. **BaseService:**
    An abstract implementation serving as the foundation for services communicating with REST APIs, providing a shared infrastructure for operations and HTTP call handling.
