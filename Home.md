@@ -25,7 +25,7 @@ The system is accompanied by two additional standalone services:
 
 A graphical overview of the architecture is shown in the image below.
 
-![architecture.png](images/architecture.png)
+![architecture](https://github.com/user-attachments/assets/499b9102-d9fd-4950-af2d-05e2833ae9b0)
 
 ## Data Persistence
 The system uses Docker volumes and containerized databases for data persistence. In particular:
