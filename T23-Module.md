@@ -132,7 +132,7 @@ The currently intercepted paths include:
 The **T23** module is responsible for persisting player progress, maintaining information such as unlocked achievements, 
 earned experience points, and defeated opponents. The associated ER schema is shown below.
 
-<img width="1230" height="756" alt="player_progression_er" src="https://github.com/user-attachments/assets/93782df7-42b6-42c7-9ddb-f2e1ba5185a7" />
+![player_progression_er](https://github.com/user-attachments/assets/93782df7-42b6-42c7-9ddb-f2e1ba5185a7)
 
 Upon successful registration of a new player, their game progress is automatically initialized in the `players_progresses` table. 
 This table tracks the earned experience points, the global achievements unlocked (stored in the `player_global_achievements` table, 
