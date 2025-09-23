@@ -16,5 +16,3 @@
   - [[T8 Module]]
 - [[VolumeT0]]
 - [[Deployment and Execution]]
-- [[New Features]]
-  - [[Achievement]]
