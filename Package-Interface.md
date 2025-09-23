@@ -1,108 +1,123 @@
-Il package Interface gestisce le comunicazioni tra l'applicazione e i servizi esterni tramite chiamate REST. È responsabile dell'astrazione delle interazioni con le API e della gestione delle richieste HTTP, consentendo una comunicazione fluida e centralizzata tra l'applicazione e le risorse esterne.
+# T56 - Interface Package
+The **Interface package** manages communication between the application and external services via REST calls. It is 
+responsible for abstracting API interactions and handling HTTP requests, enabling smooth and centralized communication
+between the application and external resources.
 
-## Struttura e Ruolo
-Il package Interface funge da servizio per la comunicazione tra i vari componenti dell'applicazione e i servizi remoti. Fornisce classi e metodi che semplificano la costruzione e l'invio di richieste HTTP, gestendo allo stesso tempo la formattazione dei dati, la gestione delle risposte e il controllo degli errori. Ciò permette agli altri package di interagire con le API esterne senza dover gestire direttamente la complessità delle chiamate HTTP.
+## Structure and Role
+The Interface package acts as a service layer for communication between the application components and remote services. 
+It provides classes and methods that simplify the construction and sending of HTTP requests, while also managing data formatting, 
+response handling, and error control. This allows other packages to interact with external APIs without dealing with the complexity 
+of HTTP calls directly.
 
-**ServiceManager** è il componente fondamentale del package, progettato per essere un **dispatcher** delle chiamate ai servizi REST in un'applicazione Java Spring. Questo strumento permette di aggregare e orchestrare richieste verso vari endpoint, facilitando l'integrazione e la comunicazione tra diversi microservizi.
+**ServiceManager** is the core component of the package, designed as a **dispatcher** for REST service calls in a Java Spring 
+application. It aggregates and orchestrates requests to various endpoints, streamlining integration and communication between 
+different microservices.
 
-## Obiettivi
-L'obiettivo principale di ServiceManager è migliorare la scalabilità e la flessibilità dell'architettura dell'applicazione, rendendo più facile l'aggiunta e la modifica dei servizi. Con il suo design modulare, gli sviluppatori possono concentrarsi sulla logica di business senza doversi preoccupare delle complessità della gestione delle chiamate ai servizi.
+## Objectives
+The main objective of the ServiceManager is to improve the scalability and flexibility of the application architecture, 
+making it easier to add and modify services. Thanks to its modular design, developers can focus on business logic without 
+having to manage the complexities of service calls.
 
-## Caratteristiche Principali
-* **Gestione Unificata dei Servizi**: ServiceManager offre un'interfaccia comune per l'accesso a diversi servizi, riducendo la complessità del codice e migliorando la manutenzione.
-* Utilizzo di **RestTemplate**: è una classe fornita da Spring che facilita la comunicazione con servizi web esterni, consentendo di effettuare chiamate HTTP come GET, POST, PUT, DELETE. È un client HTTP che gestisce in modo semplificato la comunicazione tra applicazioni, rendendo facile interagire con API RESTful.
+## Key Features
 
-* **Chiamate HTTP Standardizzate**: Sono implementati metodi per gestire le richieste HTTP (GET, POST, PUT, DELETE), assicurando che tutte le comunicazioni con le API siano coerenti e standardizzate. Questi metodi facilitano l'invio dei parametri, l'invio di payload JSON e la gestione delle risposte.
-* Supporto per **Metodi Generici**: Permette la creazione di metodi generici per gestire vari tipi di richieste e risposte, in questo modo è possibile implementare operazioni REST su qualsiasi tipo definito dall'utente.
-* Integrazione con Componenti di Pagina: Si integra perfettamente con i componenti dell'interfaccia utente, assicurando che i dati siano gestiti in modo efficace e che l'esperienza dell'utente sia fluida.
+* **Unified Service Management**: ServiceManager provides a common interface for accessing multiple services, reducing code complexity and improving maintainability.
+* **Use of RestTemplate**: a Spring-provided class that simplifies communication with external web services, supporting HTTP methods such as GET, POST, PUT, and DELETE. It acts as an HTTP client that facilitates RESTful API integration.
+* **Standardized HTTP Calls**: Methods are implemented to handle GET, POST, PUT, and DELETE requests, ensuring consistency across all API interactions. These methods support parameter passing, JSON payload handling, and response management.
+* **Support for Generic Methods**: Enables the creation of generic methods for handling different types of requests and responses, making it possible to implement REST operations on any user-defined type.
+* **Integration with UI Components**: Seamlessly integrates with user interface components, ensuring efficient data handling and a smooth user experience.
 
 ## Class Diagram: Interfaces
+<img width="1888" height="608" alt="interface_package" src="https://github.com/user-attachments/assets/96e5f2e2-82f4-4612-ac61-96b1bb86f56b" />
 
-![interface](https://github.com/user-attachments/assets/b2514370-ee2e-41b8-a061-24351ee9aeca)
+1. **BaseService:**
+   An abstract implementation serving as the foundation for services communicating with REST APIs, providing a shared infrastructure for operations and HTTP call handling.
+    * Allows the registration of available actions through the `registerAction()` method.
+    * Implements `handleRequest()` to check the existence of the requested action and execute the related operation.
+    * Provides methods for GET, POST, PUT, and DELETE HTTP calls, handling both URI construction and response processing.
+    * Handles exceptions during REST calls, delivering clear and understandable error messages.
+
+2. **ServiceActionDefinition:**
+   An immutable class defining actions by encapsulating a function and parameter specifications. An action represents an operation exposed by a microservice through an endpoint.
+
+3. **ServiceInterface:**
+   An interface that all services must implement to be encapsulated into a single dispatcher class.
+
+4. **ServiceManager:**
+   The central service manager, enabling the registration and handling of service instances implementing ServiceInterface via the `registerService()` method.
+   For request handling, it uses `handleRequest()` to check service availability and route requests to the appropriate action, managing exceptions as well.
+
+5. **ServiceManagerLogger:**
+   Responsible for logging ServiceManager activity, providing monitoring for service operations.
+
+6. **T1Service:**
+   Extends BaseService and interacts with an API managing test classes. It registers actions such as `getClasses` and `getClassUnderTest`, mapping each to a specific function for retrieving either a list of classes or a specific class.
+
+7. **T4Service:**
+   Extends BaseService and handles interactions with an API for game and turn management. It registers actions like `getLevels`, `createGame`, `endGame`, etc., enabling creation and management of games and turns via REST calls.
+
+8. **T7Service:**
+   Extends BaseService and communicates with an API for compiling code and analyzing code coverage. Implements the `CompileCoverage` action, which sends a POST request with code details to be compiled and analyzed.
+
+9. **T23Service:**
+   Extends BaseService and manages user authentication and access for registered users.
 
 
-1. **BaseService:** È un'implementazione astratta che serve da base per i servizi che comunicano con API REST, offrendo un'infrastruttura condivisa per le operazioni e la gestione delle chiamate HTTP. 
-Offre i seguenti meccanismi:
- - la possibilità di registrare le azioni disponibili per il servizio tramite il metodo _registerAction()_. 
- - Per gestire le richieste, implementa il metodo _handleRequest()_, che verifica l'esistenza dell'azione richiesta ed esegue la relativa operazione.
- - Comprende metodi per effettuare chiamate HTTP di tipo GET, POST, PUT e DELETE, occupandosi sia della costruzione degli URI che dell'elaborazione delle 
-   risposte. Inoltre, gestisce le eccezioni che possono sorgere durante le chiamate REST, fornendo messaggi di errore chiari e comprensibili.
+## Use Case: Registering a New Action
+If a service class already exists, you can add a new action to it; otherwise, you need to create a new service class extending 
+**BaseService**.
 
-2. **ServiceActionDefinition:** Rappresenta una classe immutabile che definisce le azioni, incapsulando una funzione e le specifiche dei parametri da utilizzare, un azione è sostanzialmente un operazione offerta da un microservizio attraverso un endpoint. 
+> Example: Suppose we want to add a new generic action called *“newAction”* to **T1Service**. Below is a practical example (though no fixed pattern exists, the method can be implemented as deemed appropriate).
 
-3. **ServiceInterface:** Interfaccia che tutti i servizi devono implementare per essere incapsulati in un'unica classe per utilizzare il dispatcher.
-
-4. **ServiceManager:** Funge da gestore centrale per i servizi, consentendo la registrazione e la gestione delle istanze di servizi che implementano ServiceInterface tramite il metodo _registerService()_.
-Mentre, per la gestione delle richieste, implementa il metodo _handleRequest()_ per verificare l'esistenza del servizio richiesto e instrada la richiesta all'azione appropriata, occupandosi della gestione delle eccezioni.
-
-5. **ServiceManagerLogger** Si occupa della registrazione delle attività del ServiceManager, fornendo un sistema di logging per il monitoraggio delle operazioni.
-
-6. **T1Service:** estende BaseService e rappresenta un servizio specifico che interagisce con un API per la gestione di classi di test. Gestisce la registrazione delle azioni, come getClasses e getClassUnderTest, associando ciascuna a una funzione specifica per ottenere, rispettivamente, un elenco di classi e una classe particolare.
-
-7. **T4Service:**  estende BaseService e gestisce interazioni con un'API per la creazione e gestione di giochi e turni. Gestisce la registrazione delle azioni, come getLevels, CreateGame, EndGame, ecc., per la creazione e la gestione di giochi e turni, utilizzando chiamate REST per inviare e ricevere dati.
-
-8. **T7Service:**  estende BaseService e interagisce con un'API per compilare codice e analizzare la copertura del codice. Implementa l'azione CompileCoverage, che invia una richiesta POST al server contenente i dettagli del codice da compilare e analizzare.
-
-9. **T23Service:** estende BaseService e gestisce l'autenticazione degli utenti e l'accesso agli utenti registrati.
-
-## Caso d'Uso: Registrazione di una nuova azione
-
-Se una classe per il servizio esiste già, è possibile inserirvi la nuova azione; altrimenti, sarà necessario creare una nuova classe di servizio che estende **BaseService**.
-
-> Ad esempio, supponiamo di voler aggiungere una nuova azione generica chiamata _"newAction"_ al servizio **T1Service**. 
-> Di seguito è riportato un esempio pratico, ma naturalmente, non esiste un pattern fisso, quindi è possibile implementare il metodo nel modo che si ritiene più appropriato.
-
-```
+```java
 private String performNewAction(String param1, int param2) {
-   return "Azione eseguita con " + param1 + " e " + param2;
+   return "Action executed with " + param1 + " and " + param2;
 }
 ```
 
-Nel costruttore della classe di servizio, deve esser utilizzato il metodo _registerAction()_ per registrare la nuova azione che è stata appena definita.
-Per far ciò usiamo un'istanza di **ServiceActionDefinition**.
+In the service class constructor, use the `_registerAction()` method to register the newly defined action with a **ServiceActionDefinition** instance.
 
-> La prima chiamata di _"params"_ specifica la firma della funzione,
-> mentre la seconda indica il numero e il tipo di parametri richiesti.
+> The first `params` call specifies the function signature,
+> while the second indicates the number and type of required parameters.
 
-```
+```java
 registerAction("newAction", new ServiceActionDefinition(
-    params -> performNewAction((String) params[0], (Integer) params[1]),
-    String.class, Integer.class
+        params -> performNewAction((String) params[0], (Integer) params[1]),
+String.class, Integer.class
 ));
 ```
-Una volta che l'azione è stata registrata e implementata, puoi invocarla attraverso il **ServiceManager**, 
-specificando il nome del servizio, il nome dell'azione e di seguito tutti i parametri necessari. 
 
-> Posso utilizzare questo esempio ovunque ne ho necessità, mi basta aver definito un istanza di ServiceManager.
-```
+Once registered and implemented, the action can be invoked through the **ServiceManager**,
+specifying the service name, action name, and required parameters.
+
+```java
 Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 10);
-System.out.println(result);
+logger.info(result);
 ```
 
-È anche possibile creare un'azione senza parametri, in tal caso, il metodo **registerAction()** sarà strutturato nel seguente modo:
+It is also possible to create an action without parameters:
 
+```java
+registerAction("newAction", new ServiceActionDefinition(
+    params -> newAction() // Method without arguments
+));
 ```
-        registerAction("newAction", new ServiceActionDefinition(
-                params -> newAction() //Metodo senza argomenti
-        ));
-```
 
-## Caso d'Uso: Registrazione di un nuovo servizio
+### Use Case: Registering a New Service
+To create a new service, define a new class extending **BaseService**, then register it in **ServiceManager** using the 
+`registerService()` method.
 
-Per creare un nuovo servizio, lo sviluppatore deve definire una nuova classe che deriva **BaseService**, per poi registrarla all'interno di **ServiceManger** tramite l'utizzo del metodo _registerService()_.
+> Note: You must pass the `RestTemplate` to each service, as it is a singleton provided by Spring. Otherwise, multiple unnecessary instances would be created.
 
-> Devo passare il restTemplate ad ogni servzio, poiché quest'ultimo è un singleton fornito da Spring, se non facessi così creerebbe tante istanze superflue. 
+```java
+// Example snippet from Interfaces/ServiceManager.java 
+public ServiceManager(RestTemplate restTemplate) {
+    this.logger = new ServiceManagerLogger();
+    // Dynamic service registration
+    registerService("T1", T1Service.class, restTemplate);
+    registerService("T23", T23Service.class, restTemplate);
+    registerService("T4", T4Service.class, restTemplate);
+    registerService("T7", T7Service.class, restTemplate);
 
-```
-   // Il seguente pezzo di codice si trova nel package Interfaces/ServiceManager.java 
-   public ServiceManager(RestTemplate restTemplate) {
-        this.logger = new ServiceManagerLogger();
-        // Registrazione dinamica dei servizi
-        registerService("T1", T1Service.class, restTemplate);
-        registerService("T23", T23Service.class, restTemplate);
-        registerService("T4", T4Service.class, restTemplate);
-        registerService("T7", T7Service.class, restTemplate);
-       
-        registerService("NewService", NewService.class, restTemplate);
-    }
+    registerService("NewService", NewService.class, restTemplate);
+}
 ```
