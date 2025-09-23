@@ -17,6 +17,6 @@
   - [[T8]]
   - [[T9]]
 - [[Installation View]]
-- [[Testing Documentation]]
+- [[Deployment and Execution]]
 - [[New Features]]
   - [[Achievement]]
