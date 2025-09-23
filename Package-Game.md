@@ -1,54 +1,122 @@
-Il package **Game** è dedicato alla gestione della logica delle vaire modalità di gioco all'interno dell'applicazione. 
-Rappresenta il nucleo del GameEngine, fornendo strutture e classi per implementare, gestire e monitorare le partite, i turni e i round.
+The **Interface package** manages communication between the application and external services via REST calls. It is 
+responsible for abstracting API interactions and handling HTTP requests, enabling smooth and centralized communication
+between the application and external resources.
 
-## Struttura e Ruolo
-Il package Game è organizzato in modo tale da consentire la creazione di diversi tipi di giochi, tutti basati su una logica comune e un'interfaccia coerente. Questo approccio facilita l'implementazione di nuovi giochi e la modifica di quelli esistenti senza influenzare il resto dell'applicazione.
+## Structure and Role
+The Interface package acts as a service layer for communication between the application components and remote services. 
+It provides classes and methods that simplify the construction and sending of HTTP requests, while also managing data formatting, 
+response handling, and error control. This allows other packages to interact with external APIs without dealing with the complexity 
+of HTTP calls directly.
 
-Il funzionamento ruota attorno al **GameController**, il cui obbiettivo è quello di gestire il ciclo di vita di una partita in modo fluido e coerente, garantendo un'esperienza di gioco bilanciata e coinvolgente per gli utenti. Il design modulare e integrabile del controller permette di estendere facilmente la logica a nuovi giochi, migliorando la flessibilità dell'architettura di gioco.
+**ServiceManager** is the core component of the package, designed as a **dispatcher** for REST service calls in a Java Spring 
+application. It aggregates and orchestrates requests to various endpoints, streamlining integration and communication between 
+different microservices.
+
+## Objectives
+The main objective of the ServiceManager is to improve the scalability and flexibility of the application architecture, 
+making it easier to add and modify services. Thanks to its modular design, developers can focus on business logic without 
+having to manage the complexities of service calls.
+
+## Key Features
+
+* **Unified Service Management**: ServiceManager provides a common interface for accessing multiple services, reducing code complexity and improving maintainability.
+* **Use of RestTemplate**: a Spring-provided class that simplifies communication with external web services, supporting HTTP methods such as GET, POST, PUT, and DELETE. It acts as an HTTP client that facilitates RESTful API integration.
+* **Standardized HTTP Calls**: Methods are implemented to handle GET, POST, PUT, and DELETE requests, ensuring consistency across all API interactions. These methods support parameter passing, JSON payload handling, and response management.
+* **Support for Generic Methods**: Enables the creation of generic methods for handling different types of requests and responses, making it possible to implement REST operations on any user-defined type.
+* **Integration with UI Components**: Seamlessly integrates with user interface components, ensuring efficient data handling and a smooth user experience.
+
+## Class Diagram: Interfaces
+<img width="1888" height="608" alt="interface_package" src="https://github.com/user-attachments/assets/b6d3b1e4-d530-40c0-b434-825cd08c298c" />
+
+1. **BaseService:**
+   An abstract implementation serving as the foundation for services communicating with REST APIs, providing a shared infrastructure for operations and HTTP call handling.
+    * Allows the registration of available actions through the `registerAction()` method.
+    * Implements `handleRequest()` to check the existence of the requested action and execute the related operation.
+    * Provides methods for GET, POST, PUT, and DELETE HTTP calls, handling both URI construction and response processing.
+    * Handles exceptions during REST calls, delivering clear and understandable error messages.
+
+2. **ServiceActionDefinition:**
+   An immutable class defining actions by encapsulating a function and parameter specifications. An action represents an operation exposed by a microservice through an endpoint.
+
+3. **ServiceInterface:**
+   An interface that all services must implement to be encapsulated into a single dispatcher class.
+
+4. **ServiceManager:**
+   The central service manager, enabling the registration and handling of service instances implementing ServiceInterface via the `registerService()` method.
+   For request handling, it uses `handleRequest()` to check service availability and route requests to the appropriate action, managing exceptions as well.
+
+5. **ServiceManagerLogger:**
+   Responsible for logging ServiceManager activity, providing monitoring for service operations.
+
+6. **T1Service:**
+   Extends BaseService and interacts with an API managing test classes. It registers actions such as `getClasses` and `getClassUnderTest`, mapping each to a specific function for retrieving either a list of classes or a specific class.
+
+7. **T4Service:**
+   Extends BaseService and handles interactions with an API for game and turn management. It registers actions like `getLevels`, `createGame`, `endGame`, etc., enabling creation and management of games and turns via REST calls.
+
+8. **T7Service:**
+   Extends BaseService and communicates with an API for compiling code and analyzing code coverage. Implements the `CompileCoverage` action, which sends a POST request with code details to be compiled and analyzed.
+
+9. **T23Service:**
+   Extends BaseService and manages user authentication and access for registered users.
 
 
-## Class Diagram:Game
+## Use Case: Registering a New Action
+If a service class already exists, you can add a new action to it; otherwise, you need to create a new service class extending 
+**BaseService**.
 
-![game](https://github.com/user-attachments/assets/47f3ac54-c539-4714-a691-00f5a586550e)
+> Example: Suppose we want to add a new generic action called *“newAction”* to **T1Service**. Below is a practical example (though no fixed pattern exists, the method can be implemented as deemed appropriate).
 
+```java
+private String performNewAction(String param1, int param2) {
+   return "Action executed with " + param1 + " and " + param2;
+}
+```
 
-1.  **GameController**: Agisce come intermediario tra il client e il backend, occupandosi della gestione delle routing relativo ai giochi, del coordinamento del ciclo di vita delle partite e dell'interazione con i servizi esterni. 
-Al suo interno è integrato un ServiceManager (vedi package Interface), poiché i giochi spesso interagiscono con servizi esterni (ad esempio, per salvare i risultati o ottenere nuove sfide). L'integrazione fornisce chiamate HTTP e gestire risorse in modo efficiente già pronte per l'utente.
-Nello specifico:
-  - Tiene traccia delle partite attive in una mappa (activeGames), dove ogni partita è associata a un giocatore (playerId).
-  - Riceve richieste dal client (come l'avvio di una partita o l'esecuzione di un turno) attraverso metodi annotati come _@PostMapping_ e _@GetMapping_.
-  - Metodi di supporto: Come GetUserData o GetRobotScore, che si occupano di recuperare informazioni necessarie dalle chiamate ai servizi esterni.
+In the service class constructor, use the `_registerAction()` method to register the newly defined action with a **ServiceActionDefinition** instance.
 
-2.  **GameLogic**: Definisce i concetti di gioco come partite, round e turni. Offre metodi per creare, giocaree terminare una partita.
-Quindi, GameLogic definisce la struttura e le regole dei giochi, mentre le sottoclassi che estendono GameLogic implementano i dettagli specifici della singola modalità di gioco. Non interagisce direttamente con il client o le richieste HTTP, ma si occupa solo della logica interna di una partita.
-Fornisce metodi che le sottoclassi devono implementare per definire la logica specifica del gioco, che sono:
- - _playTurn_: Definisce la logica di ogni turno.
- - _isGameEnd_: Definisce le condizioni di fine partita. 
- - _GetScore_: Calcola il punteggio del giocatore in base a determinate metriche (come la copertura del codice).
+> The first `params` call specifies the function signature,
+> while the second indicates the number and type of required parameters.
 
-3. **TurnBasedGameLogic** estende GameLogic e fornisce un'implementazione pronta che gestisce il passaggio tra turni e il controllo delle condizioni di vittoria o sconfitta, mantenendo uno stato coerente del gioco. Implementa la logica di gioco specifica per la modalità **sfida**.
+```java
+registerAction("newAction", new ServiceActionDefinition(
+        params -> performNewAction((String) params[0], (Integer) params[1]),
+String.class, Integer.class
+));
+```
 
-## Caso d'Uso: Creazione di una Nuova Modalità di Gioco
+Once registered and implemented, the action can be invoked through the **ServiceManager**,
+specifying the service name, action name, and required parameters.
 
-Il sistema utilizza una classe astratta, GameLogic, come base per la gestione della logica di gioco. Per creare una nuova modalità di gioco, è necessario derivare una nuova classe da GameLogic e implementare i tre metodi astratti: playTurn(), isGameEnd(), e GetScore() e il metodo CreateGame().
+```java
+Object result = serviceManager.handleRequest("T1", "newAction", "testParam", 10);
+logger.info(result);
+```
 
-1. **Creare una Nuova Classe che Estende GameLogic**
-Il primo passo è creare una nuova classe che estenda GameLogic. Questa classe rappresenterà la nuova modalità di gioco
+It is also possible to create an action without parameters:
 
-2. **Implementare il Metodo playTurn()**
-è responsabile della logica che si verifica ogni volta che viene giocato un turno. Può includere la creazione di nuovi turni, la raccolta di punteggi, e la transizione tra gli stati del gioco.
+```java
+registerAction("newAction", new ServiceActionDefinition(
+    params -> newAction() // Method without arguments
+));
+```
 
-3. **Implementare il Metodo isGameEnd()**
-deve restituire un valore booleano che indica se il gioco è terminato. Questo viene determinato in base alla logica della modalità di gioco.
+### Use Case: Registering a New Service
+To create a new service, define a new class extending **BaseService**, then register it in **ServiceManager** using the 
+`registerService()` method.
 
-4. **Implementare il Metodo GetScore()**
-per calcolare il punteggio dell'utente in base a una metrica specifica (es. copertura del codice, prestazioni del robot, ecc.). Questo punteggio è spesso influenzato dal numero di round giocati o dalla performance nel turno.
+> Note: You must pass the `RestTemplate` to each service, as it is a singleton provided by Spring. Otherwise, multiple unnecessary instances would be created.
 
-5. **Integrare la Nuova Modalità nel Sistema**
-Dopo aver creato la nuova modalità di gioco, è necessario integrarla nel sistema. Puoi farlo registrando la nuova modalità all'interno di GameController o altre parti del sistema che gestiscono i tipi di gioco.
+```java
+// Example snippet from Interfaces/ServiceManager.java 
+public ServiceManager(RestTemplate restTemplate) {
+    this.logger = new ServiceManagerLogger();
+    // Dynamic service registration
+    registerService("T1", T1Service.class, restTemplate);
+    registerService("T23", T23Service.class, restTemplate);
+    registerService("T4", T4Service.class, restTemplate);
+    registerService("T7", T7Service.class, restTemplate);
 
-## Sequence Diagram:CreateGame
-Questo diagramma descrive il processo attraverso cui un utente autenticato avvia una nuova partita. Dopo aver selezionato i parametri di gioco (classe e robot), il sistema invia le informazioni al backend, che crea la partita e ne memorizza i dettagli. Successivamente, viene restituito all'utente l'ID della partita appena creata.
-
-![sd_createGame](https://github.com/user-attachments/assets/2e2faabf-043f-4f16-815d-172a5015d723)
-
+    registerService("NewService", NewService.class, restTemplate);
+}
+```
