@@ -36,14 +36,14 @@ bash generate.sh evosuite FTPFile /absolute/host/path/source/FTPFile.java /absol
 ## Sign Up and Login
 To register and log in as an instructor (who acts as the system administrator), follow these steps:
 1. On the main application page, click **Login as Admin**.
-   <img width="1924" height="979" alt="login" src="https://github.com/user-attachments/assets/5436ed62-3018-4f32-bbaf-bb4d54d20fee" />
+   <img alt="login" src="https://github.com/user-attachments/assets/5436ed62-3018-4f32-bbaf-bb4d54d20fee" />
 
 2. On the next page, you can log in as an administrator by entering the email and password you set during registration.
-   <img width="1924" height="979" alt="login_admin" src="https://github.com/user-attachments/assets/9fef2e69-3eaa-4aec-91d4-c3b689e9c938" />
+   <img alt="login_admin" src="https://github.com/user-attachments/assets/9fef2e69-3eaa-4aec-91d4-c3b689e9c938" />
 
 3. To register, modify the URL by replacing `/admin/login` with `/register/admin`, which will take you to the registration page. This manual URL edit was introduced as a temporary security measure to prevent unrestricted administrator registration. 
 A more robust and user-friendly registration flow with proper access control is currently under development.
-   <img width="1924" height="979" alt="register_admin" src="https://github.com/user-attachments/assets/7aff6309-a3f3-4005-8ebb-c6550b6a084f" />
+   <img alt="register_admin" src="https://github.com/user-attachments/assets/7aff6309-a3f3-4005-8ebb-c6550b6a084f" />
 
 4. After filling in the required fields (first name, last name, email, password, and password confirmation), the system will redirect you to the administrator login page.
 
@@ -51,13 +51,13 @@ A more robust and user-friendly registration flow with proper access control is 
 To upload a class and its related opponents, follow these steps:
 
 1. From the Dashboard page (displayed automatically after a successful login), click the **Classes** button: 
-   <img width="1924" height="979" alt="dashboard_admin" src="https://github.com/user-attachments/assets/4463b7eb-4caa-4c41-8d41-ff6a227b4333" />
+   <img alt="dashboard_admin" src="https://github.com/user-attachments/assets/4463b7eb-4caa-4c41-8d41-ff6a227b4333" />
 
 2. On the main upload page, click **Add Class and Robot** from the top navigation bar:  
-   <img width="1924" height="979" alt="upload_main" src="https://github.com/user-attachments/assets/10c7a198-dea6-44e5-bfd8-5c77c4e0ec56" />
+   <img alt="upload_main" src="https://github.com/user-attachments/assets/10c7a198-dea6-44e5-bfd8-5c77c4e0ec56" />
 
 3. Fill in the required form fields (class name, difficulty, the Java class to upload, and the associated opponents as zip) and click **Upload class and tests**:
-   <img width="1924" height="979" alt="upload_form" src="https://github.com/user-attachments/assets/90a1352c-f574-42ba-a3e2-d92732878888" />
+   <img alt="upload_form" src="https://github.com/user-attachments/assets/90a1352c-f574-42ba-a3e2-d92732878888" />
 
 The upload process duration may vary depending on whether the opponents include JaCoCo and EvoSuite metric files.
 The system also accepts opponents without these metrics, in which case it will calculate them automatically by communicating with the appropriate services. This will increase the upload time.
@@ -146,7 +146,7 @@ robots/
 The current version of the system does not allow administrators to access or view player compilations directly from the interface.
 This can only be done by accessing the Docker volume manually. For example, using **Docker Desktop**, follow these steps:
 1. Click on the **Volumes** option in the sidebar menu. From the list that appears, select the volume named `VolumeT0`.
-   <img width="1904" height="956" alt="access_docker_volume" src="https://github.com/user-attachments/assets/fef14743-e5c2-40f5-809d-cdf38de3a09e" />
+   <img alt="access_docker_volume" src="https://github.com/user-attachments/assets/fef14743-e5c2-40f5-809d-cdf38de3a09e" />
 
 2. From there, you can browse the volume’s contents, view files, and download any files of interest.
 
