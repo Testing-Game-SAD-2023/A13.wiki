@@ -51,7 +51,7 @@ Games are managed using the following main entities:
 
 The available REST endpoints are documented in the accompanying OpenAPI specification referenced in this README.
 
-<img width="1345" height="1048" alt="gamerepo_er" src="https://github.com/user-attachments/assets/2eaefd7c-286b-4a3a-beee-981089688c57" />
+![gamerepo_er](https://github.com/user-attachments/assets/2eaefd7c-286b-4a3a-beee-981089688c57)
 
 A **Game** entity is created when a new match begins. It includes:
 1. The selected game mode;
