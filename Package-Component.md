@@ -1,173 +1,150 @@
-Il package **Component** si occupa della gestione e organizzazione dei diversi componenti delle pagine web. Il suo scopo principale è separare la logica di business dai dati e dall'interfaccia utente, permettendo una gestione più modulare e manutenibile dell'applicazione.
+The **Component package** manages and organizes the various components of web pages.
+Its primary goal is to separate business logic from data and the user interface, enabling a more modular and maintainable
+application architecture.
 
-## Struttura e Ruolo
-Ogni componente all'interno del package Component rappresenta una parte della pagina, con responsabilità ben definite e facilmente estendibili. La logica di ciascun componente è separata dal rendering della vista, permettendo un'integrazione efficace con il sistema di templating (es. Thymeleaf).
+## Structure and Role
+Each component within the Component package represents a part of a page, with well-defined and easily extendable responsibilities.
+The logic of each component is separated from view rendering, allowing effective integration with the templating system 
+(e.g., Thymeleaf).
 
-il **PageBuilder** è lo strumento principale, progettato per semplificare la creazione e la gestione delle pagine web in un'applicazione Java Spring. Questa componente funge da ponte tra i vari componenti dell'interfaccia utente e i servizi backend, permettendo una costruzione dinamica e modulare delle pagine. Grazie alla sua architettura flessibile, PageBuilder consente agli sviluppatori di progettare esperienze utente interattive e reattive in modo efficiente.
+The **PageBuilder** is the main tool, designed to simplify the creation and management of web pages in a Java Spring application.
+It acts as a bridge between user interface components and backend services, enabling dynamic and modular page construction.
+Thanks to its flexible architecture, PageBuilder allows developers to efficiently design interactive and responsive user experience.
 
-## Caratteristiche Principali
-* **Struttura Dinamica delle Pagine**: PageBuilder consente di assemblare pagine web in modo dinamico, permettendo l'aggiunta di componenti in base alle necessità della speficifica situazione in cui si trova la pagina.
-* **Integrazione con Componenti**: Supporta l'integrazione di diversi componenti, sia per la visualizzazione dei dati che per la logica di business, facilitando l'organizzazione del codice.
-* **Utilizzo di Thymeleaf**: Sfrutta il motore di template Thymeleaf per generare HTML in modo efficiente, garantendo che le pagine siano ottimizzate per l'interazione con i dati provenienti dai servizi.
-* **Gestione dei Prerequisiti**: Permette di definire prerequisiti per le pagine, assicurando che tutte le condizioni necessarie siano soddisfatte prima di caricare il contenuto, migliorando così l'esperienza dell'utente.
-Obiettivi
+## Main Features
+* **Dynamic Page Structure:** PageBuilder allows assembling web pages dynamically, adding components based on the specific context of the page.
+* **Component Integration:** Supports integration of various components for both data presentation and business logic, simplifying code organization.
+* **Thymeleaf Integration:** Leverages the Thymeleaf template engine to efficiently generate HTML, ensuring pages are optimized for interaction with service data.
+* **Prerequisite Management:** Allows defining prerequisites for pages, ensuring all conditions are met before content is loaded, improving user experience.
 
-L'obiettivo principale di PageBuilder è fornire un framework robusto e scalabile per la costruzione di pagine web, riducendo il tempo di sviluppo e aumentando la riutilizzabilità dei componenti. Con la sua capacità di gestire dinamicamente contenuti e servizi, PageBuilder si propone di migliorare l'efficienza e la qualità delle applicazioni web.
+The main goal of PageBuilder is to provide a robust and scalable framework for building web pages, reducing development time a
+nd increasing component reusability. Its ability to dynamically manage content and services enhances both efficiency and 
+quality in web applications.
 
-
-## Class Diagram:Components
-
+## Class Diagram: Components
 ![page](https://github.com/user-attachments/assets/259bed3b-d563-4ec1-bced-b7f27e623216)
 
+### Components
+1. **PageBuilder:** Central to dynamic page construction. Combines **logic components** and **object components** (business logic and data) for high flexibility and modularity.
+   Manages and renders pages, orchestrating component execution and handling errors during the process.
 
-1.    **PageBuilder** è il fulcro del sistema di costruzione dinamica delle pagine. È stato progettato per combinare logic componets e object 
-       componets, rispettivamente dati e logica di business della pagina, consentendo un'elevata flessibilità e modularità.
-       Si occupa della gestione e del rendering delle pagine, orchestrando l'esecuzione di vari componenti e
-       gestendo eventuali errori che possono sorgere durante il processo.
+2. **GenericObjectComponent:** Base class for managing objects used in the page model.
+   Inserts data into the model using a map (`Model`) containing objects associated with specific keys, which are then passed to templates for rendering.
+   Can be extended by specific object components like **ServiceObjectComponent** to implement more complex logic.
 
-2.   **GenericObjectComponent** funge da classe base per la gestione degli oggetti destinati al modello della pagina.
-       Inserimento dati nel modello ,sfruttando una mappa chiamata Model per contenere oggetti associati a chiavi 
-       specifiche. Questi oggetti possono poi essere passati al template per il rendering della pagina Consente l'estensione da parte di 
-       componenti oggettuali specifici, come il ServiceObjectComponent, per implementare logiche più complesse.
+3. **ServiceObjectComponent:** Extends `GenericObjectComponent` and specializes in retrieving data from external services.
+   Dynamically fetches data via **ServiceManager**, inserting results into the model under a specific key for correct page display.
 
-3.    **ServiceObjectComponent** estende il GenericObjectComponent ed è specializzato nel recupero di dati da servizi esterni.Il recupero 
-        dinamico dei dati avviene tramite il ServiceManager, che effettua richieste verso servizi esterni per ottenere le informazioni necessarie 
-        al modello.Questi dati vengono poi inseriti nel modello utilizzando una chiave specifica, permettendo una corretta visualizzazione delle 
-        informazioni nella pagina
+4. **GenericLogicComponent:** Abstract class defining the structure for logical components.
+   Provides two main functionalities:
+    * `executeLogic()`: Executes component logic, returning `true` on success or `false` on failure.
+    * `getErrorCode()`: Returns an error code to identify issues such as failed authentication or missing required data.
 
-4.   **GenericLogicComponent**  è una classe astratta che stabilisce la struttura per i componenti logici nel sistema. 
-       Pertanto, il componente offre due funzionalità principali: il metodo _executeLogic()_, che si occupa di eseguire la logica del componente 
-       restituendo true in caso di successo o false in caso di errore, e il metodo _getErrorCode()_, il quale fornisce un codice di errore utile 
-       per identificare eventuali problemi, come un'autenticazione fallita o la mancanza di dati necessari.
-            
-5.   **AuthComponent** è un'estensione di ServiceLogicComponent e si occupa della logica di autenticazione degli utenti.
-      Per verificare l'autenticazione, utilizza il ServiceManager inviando una richiesta al servizio per controllare se l'utente dispone delle 
-      autorizzazioni necessarie. In caso di autenticazione fallita, il componente restituisce un codice di errore specifico (come Auth_error), 
-      che può essere utilizzato per reindirizzare l'utente a una pagina di login.
+5. **AuthComponent:** Extends `ServiceLogicComponent` and handles user authentication logic.
+   Verifies authentication via ServiceManager, sending requests to the service to check user permissions.
+   Returns a specific error code (e.g., `Auth_error`) if authentication fails, which can redirect the user to a login page.
 
-# Creazione di una pagina
+## Creating a Page
 
-Di seguito spieghiamo come costruire una pagina usando componenti e page builder.
+Pages are constructed using components and PageBuilder.
+All page-building code resides within **GUIController**, responsible for routing users and building web pages. Avoid 
+creating pages outside this context to maintain system simplicity.
 
-Tutti i pezzi di codice che vedremo in questa sezione sono contenuti all'interno del **GUIController**, l'unica classe che deve occuparsi del routing dell'utente e di costruire le pagine web per esso, non utilizzare altre zone del codice, sennò si rende molto più complicato l'utilizzo del sistema.
+### Example 1: Main Page
+The **Main** page is the first page users see. It contains no dynamic elements .
 
-In questo caso stiamo definendo la pagina web **_Main_**, quindi la prima che l'utente visualizza al suo ingresso sulla piattaforma, in questo caso la pagina non presenta elementi dinamici, poiché è pensata come solo una pagina di presentazione e di routing alla varie sezioni del sito.
-Possiamo notare infatti che non presenta componenti dichiarati dall'utente, ma solamente l'utilizzo del metodo _SetAuth()_ per aggiungere velocemente un componente di autenticazione. 
-
-```
-    @GetMapping("/main")
-    public String GUIController(Model model, @CookieValue(name = "jwt", required = false) String jwt) {
-        PageBuilder main = new PageBuilder(serviceManager, "main", model);
-        main.SetAuth(jwt); //con questo metodo abilito l'autenticazione dell'utente
-        return main.handlePageRequest();
-    }
+```java
+@GetMapping("/main")
+public String GUIController(Model model, @CookieValue(name = "jwt", required = false) String jwt) {
+    PageBuilder main = new PageBuilder(serviceManager, "main", model);
+    return main.handlePageRequest();
+}
 ```
 
-In quest'altro esempio andiamo a costruire la pagina **_Editor_**, quella che l'utente visualizza ogni volta che entra in un gioco, è stata implementata in modo da essere generica. 
-la dicitura @RequestParam("ClassUT") indica che estrae un parametro dalla query string della richiesta chiamato ClassUT, questo parametro rappresenta il nome della classe sotto test (Class Under Test, o "ClasseUT") e viene utilizzato dal **ServiceObjectComponent**.
+### Example 2: Editor Page
+The **Editor** page, used when a user enters a game, is generic.
+`@RequestParam("ClassUT")` extracts a query parameter representing the class under test. This parameter is used by 
+**ServiceObjectComponent**.
 
-Infatti quest'ultimo crea un componente di servizio per ottenere l'oggetto associato alla classe sotto test, in particolare i parametri significano:
-- "classeUT": Identificatore della vista, è la key presente nel template thymeleaf in cui andremo ad inserire i dati.
-- "T1": Indica il servizio specifico chiamato T1.
-- "getClassUnderTest": Il nome del metodo remoto che verrà chiamato.
-- ClassUT: Il parametro di cui ha bisogno il metodo, rappresenta la classe da testare e lo ricaviamo dal RequestParam.
-
-```
+```java
 @GetMapping("/editor")
 public String editorPage(Model model, @CookieValue(name = "jwt", required = false) String jwt, @RequestParam("ClassUT") String ClassUT) {
-        PageBuilder editor = new PageBuilder(serviceManager, "editor", model);
-        ServiceObjectComponent ClasseUT = new ServiceObjectComponent(serviceManager, "classeUT",
-                "T1", "getClassUnderTest", ClassUT);
-        editor.setObjectComponents(ClasseUT);
-        editor.SetAuth(jwt); //in questo modo attivo l'autenticazione
-        return editor.handlePageRequest();
-    }
-```
-
-# Gestione degli errori page component logic
-Per la gestione degli errori, è implementato un sistema centralizzato basato su una mappa che collega i codici di errore a pagine di destinazione specifiche. 
-
-Questo permette una gestione unificata degli errori, come quelli relativi all'autenticazione o alla mancanza di dati, quindi 
-per come è stato realizzato il package, questo comportamento può esser ampliato e personalizzato in base all'esigenze della pagina o future del sistema, poiché permette di analizzare e valutare tutte le possibili combinazioni di errori, quest'ultimi definiti dall'utente stesso.
-
-La classe **GenericLogicComponent** introduce due metodi astratti a supporto dei codici d'errore:
-* il metodo **setErrorCode** per settare uno o più codici d'errore che il componente espone, 
-* il metodo **getErrorCode** per esporre il codice d'errore in base alla situazione;
-
-In questo modo è stato implementato un semplice meccanismo di notifica che, durante l'esecuzione di una logica, avverte che è stato generato un evento, permettendo di segnalare il mancato rispetto di un requisito logico, come autorizzazioni insufficienti, dati mancanti o l'assenza di autenticazione. 
-
-Un esempio concreto di questa logica è fornito dalla classe **AuthComponent**, che gestisce il processo di autenticazione degli utenti.
-
-`````
-//Il seguente pezzo di codice si trova nel package Components/AuthComponent.java 
-public class AuthComponent extends ServiceLogicComponent {
-    // Questo è a tutti gli effetti un wrapper per avere velocemente il check dell'autenticazione.
-    public AuthComponent(ServiceManager serviceManager, String jwt) {
-        super(serviceManager, "T23", "GetAuthenticated", jwt);
-        setErrorCode("Auth_error");
-    }
+    PageBuilder editor = new PageBuilder(serviceManager, "editor", model);
+    ServiceObjectComponent ClasseUT = new ServiceObjectComponent(serviceManager, "classeUT",
+            "T1", "getClassUnderTest", ClassUT);
+    editor.setObjectComponents(ClasseUT);
+    return editor.handlePageRequest();
 }
-`````
-
-Quando il PageBuilder gestisce le richieste di pagina, viene invocato il metodo **executeComponentsLogic**, che esegue la logica di tutti i componenti registrati e se uno di questi fallisce nell'esecuzione della propria logica, viene aggiunto il proprio codice d'errore a una lista.
-
-``````
-// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
-    private List<String> executeComponentsLogic() {
-        // Lista per raccogliere eventuali errori
-        List<String> errorCodes = new ArrayList<>(); 
-
-        for (GenericLogicComponent Component : LogicComponents) {
-            if (!Component.executeLogic()) {
-                System.out.println("Logica fallita per il componente: " + Component.getClass().getSimpleName());
-                errorCodes.add(Component.getErrorCode()); // Aggiunge il codice d'errore alla lista
-            }
-        }
-        return errorCodes;
-    }
-``````
-Dopo aver eseguito la logica dei componenti, tramite il metodo _ExecuteError()_ possiamo determinare qual'è la pagina da visualizzare all'utente in risposta agli errori che si sono presentati. 
-
-La gestione standard degli errori nel sistema è implementata attraverso la funzione **setStandardErrorPage()**, la quale stabilisce il comportamento predefinito in caso di errori. 
-
 ```
-//Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
+
+## Component Logic Error Handling
+Error management is centralized, using a map linking error codes to specific target pages.
+This unified approach handles authentication errors, missing data, or other issues, and can be extended for future scenarios.
+
+**GenericLogicComponent** supports error codes via:
+* `setErrorCode()` to set one or more error codes.
+* `getErrorCode()` to expose the relevant code based on context.
+
+PageBuilder handles the page requests calling `executeComponentsLogic()`, which executes the logic of all components registered.
+If one of them fails, the resulting error code is added to a specific list.
+
+```java
+// Package Components/PageBuilder.java
+private List<String> executeComponentsLogic() {
+    List<String> errorCodes = new ArrayList<>(); 
+
+    for (GenericLogicComponent Component : LogicComponents) {
+        if (!Component.executeLogic()) {
+            System.out.println("Logic failed for component: " + Component.getClass().getSimpleName());
+            errorCodes.add(Component.getErrorCode()); // Add error code to list
+        }
+    }
+    return errorCodes;
+}
+```
+After executing all component logic, the `executeError()` method can be invoked to determine which error page should be 
+displayed to the user in response to any errors encountered.
+
+Error handling in the system is managed through the `setStandardErrorPage()` method, which defines the default behavior 
+for different types of errors.
+
+```java
+// Package Components/PageBuilder.java
 private void setStandardErrorPage() {
     errorPageMap.put("Auth_error", "redirect:/login");
     errorPageMap.put("default", "redirect:/error");
 }
 ```
-Ciò permette allo sviluppatore di configurare nuovi codici di errore con relativi pagine personalizzate rispetto al tipo di scenario.
-In questa funzione, viene utilizzata la put per associare una chiave identificativa di errore a una specifica pagina di indirizzamento, poiché per ora il sistema prevede solo un semplice meccanismo di redirect, ma in un ottica di estendibilià questo metodo è uno dei punti in cui si può personalizzare ed espandere la gestione degli errori. 
-Se non viene trovato un indirizzamento specifico per il codice, viene utilizzata una pagina di errore predefinita.
-```
-// Il seguente pezzo di codice si trova nel package Components/PageBuilder.java 
-    // Metodo principale flusso per una richiesta di pagina
-    // Esegue la logica di ogni componente, poi elabora i dati da inserire nel template
-    public String handlePageRequest() {
-        String return_page_error = null;
-        if (LogicComponents != null && !LogicComponents.isEmpty()) {
-            // Esegui la logica di tutti i componenti
-            List<String> ErrorCode = executeComponentsLogic();
-            // Gestisco le situazioni d'errore
-            return_page_error = ExecuteError(ErrorCode);
-        }
-        if (ObjectComponents != null && !ObjectComponents.isEmpty()) {
-            // Costruisci la mappa combinata dei dati dei componenti
-            Map<String, Object> combinedModel = buildModel();
-            model_html.addAllAttributes(combinedModel);
-        }
-        // Restituisco il nome del template da usare
-        if(return_page_error != null) return return_page_error;
-        return this.PageName;
+
+With this implementation, the developer can add new error codes and their associated error page. For now, the system implements
+only a redirect mechanism, realized with a map object which links an error (map key) to its redirect page (map value).
+Although simple, this solution can be easily extended to personalize errors handling.
+If a specific redirect for the code isn't found, a default error page will be used.
+
+```java
+// Package Components/PageBuilder.java
+public String handlePageRequest() {
+    String return_page_error = null;
+    if (LogicComponents != null && !LogicComponents.isEmpty()) {
+        List<String> ErrorCode = executeComponentsLogic();
+        return_page_error = ExecuteError(ErrorCode);
     }
+    if (ObjectComponents != null && !ObjectComponents.isEmpty()) {
+        Map<String, Object> combinedModel = buildModel();
+        model_html.addAllAttributes(combinedModel);
+    }
+    if(return_page_error != null) return return_page_error;
+    return this.PageName;
+}
 ```
-In questo modo, il sistema non solo gestisce in modo efficace gli errori noti associati a specifiche funzionalità, ma fornisce anche una logica chiara e coerente per la gestione degli errori in generale. Questo approccio migliora l'esperienza utente, garantendo che gli utenti vengano reindirizzati a pagine di errore appropriate e, in assenza di una pagina specifica, a una pagina di errore predefinita, facilitando così la risoluzione dei problemi.
 
-## Sequence Diagram:Richiesta Editor
+This ensures users are redirected to the appropriate page based on errors, improving UX while maintaining a clear and 
+extendable error handling strategy.
 
-Questo diagramma mostra il flusso di richiesta dell'editor da parte dell'utente, che inizia dopo la creazione della partita. Il sistema restituisce l'editor di test, permettendo all'utente di scrivere e inviare i test, che vengono poi compilati e confrontati con i risultati generati dai robot.
+## Sequence Diagram: Editor Request
 
+This diagram shows the flow when a user requests the editor after creating a game.
+The system provides the test editor, allowing the user to write and submit tests, which are then compiled and compared with results generated by robots.
 ![sd_editor](https://github.com/user-attachments/assets/d611dae2-4077-4dd8-a11b-4e4893b67deb)
 
 
