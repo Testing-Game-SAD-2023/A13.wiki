@@ -12,7 +12,7 @@ The modular and extendable design of the controller allows easy extension of the
 flexibility of the game architecture.
 
 ## Class Diagram: Game
-<img width="1031" height="680" alt="game_package" src="https://github.com/user-attachments/assets/f902437b-8ba3-46bc-9801-995d7dbc82e6" />
+![game_package](https://github.com/user-attachments/assets/f902437b-8ba3-46bc-9801-995d7dbc82e6)
 
 ### Components
 1. **GameController:** Acts as an intermediary between the client and the backend, handling routing related to games, coordinating the game lifecycle, and interacting with external services.
