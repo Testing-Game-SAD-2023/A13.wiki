@@ -4,7 +4,7 @@
 - [[Vision and Software Requirements]]
 - [[Software Architecture]]
 - [[Software Components]]
-  - [[Commons]]
+  - [[T-shared]]
   - [[T1 Module]]
   - [[T23 Module]]
   - [[T4 Module]]
