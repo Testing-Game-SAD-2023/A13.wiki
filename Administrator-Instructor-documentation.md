@@ -41,7 +41,7 @@ To register and log in as an instructor (who acts as the system administrator), 
 2. On the next page, you can log in as an administrator by entering the email and password you set during registration.
    ![login_admin](https://github.com/user-attachments/assets/9fef2e69-3eaa-4aec-91d4-c3b689e9c938)
 
-3. To register, modify the URL by replacing `/admin/login` with `/register/admin`, which will take you to the registration page. This manual URL edit was introduced as a temporary security measure to prevent unrestricted administrator registration. 
+3. To register, modify the URL by replacing `/admin/login` with `/admin/register`, which will take you to the registration page. This manual URL edit was introduced as a temporary security measure to prevent unrestricted administrator registration. 
 A more robust and user-friendly registration flow with proper access control is currently under development.
    ![register_admin](https://github.com/user-attachments/assets/7aff6309-a3f3-4005-8ebb-c6550b6a084f)
 
