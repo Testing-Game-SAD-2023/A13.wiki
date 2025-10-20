@@ -14,6 +14,7 @@
     - [[Package Component]]
   - [[T7 Module]]
   - [[T8 Module]]
+  - [[API Gateway]]
 - [[VolumeT0]]
 - [[Deployment and Execution]]
 - [[Administrator/Instructor documentation]]
