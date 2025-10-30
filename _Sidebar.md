@@ -17,4 +17,5 @@
   - [[API Gateway]]
 - [[VolumeT0]]
 - [[Deployment and Execution]]
+- [[Observability Stack]]
 - [[Administrator/Instructor documentation]]
