@@ -1,4 +1,3 @@
-# Estendere una REST API esistente
 Vediamo ora come estendere una REST API esistente, per aggiungere ad esempio una nuova operazione. Per l'integrazione è consigliato
 partire dal Persistence layer e risalire fino al Presentation layer.
 
