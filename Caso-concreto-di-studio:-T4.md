@@ -1,4 +1,3 @@
-# Caso concreto di studio: T4
 Dopo aver visto la struttura generale di un microservizio Spring, analizzeremo un esempio pratico di implementazione di una REST API in Spring Boot, utilizzando come caso di studio il microservizio T4, 
 responsabile della persistenza delle partite giocate nel sistema.
 
