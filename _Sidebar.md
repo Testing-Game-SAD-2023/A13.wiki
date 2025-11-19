@@ -22,3 +22,6 @@
 - [[REST API con Spring Boot]]
   - [[Caso concreto di studio: T4]]
   - [[Estendere una REST API esistente]]
+- [[Chiamate API con RestTemplate]]
+  - [[Aggiungere una chiamata API in T1]]
+  - [[Aggiungere una chiamata API in T5]]
