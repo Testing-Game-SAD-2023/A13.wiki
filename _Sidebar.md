@@ -23,5 +23,5 @@
   - [[Caso concreto di studio: T4]]
   - [[Estendere una REST API esistente]]
 - [[Chiamate API con RestTemplate]]
-  - [[Aggiungere una chiamata API in T1]]
-  - [[Aggiungere una chiamata API in T5]]
+  - [[Invio di una chiamata API in T1]]
+  - [[Invio di una chiamata API in T5]]
