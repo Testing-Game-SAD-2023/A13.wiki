@@ -1,4 +1,3 @@
-# T56 - Interface Package
 The **Interface package** manages communication between the application and external services via REST calls. It is 
 responsible for abstracting API interactions and handling HTTP requests, enabling smooth and centralized communication
 between the application and external resources.
