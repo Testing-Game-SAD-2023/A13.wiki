@@ -1,4 +1,3 @@
-# Invio di una chiamata API in T1
 T1 sfrutta `RestTemplate` per l'invio delle chiamate API verso gli altri microservizi. L'invio non si basa su una chiamata
 diretta al metodo `exchange()`, ma tramite il package `api`:
 ```
